@@ -3,7 +3,7 @@
 [Chinese README](README.zh-CN.md) · [Research report](FINAL_REPORT.pdf) · [Presentation with speaker notes](presentation/Financial_Filing_QA.pptx) · [Slide PDF](presentation/Financial_Filing_QA.pdf)
 
 New York University · CSCI-GA 3033-091, Introduction to LLM based Generative AI Systems · Fall 2026  
-Yujun (Bruce) Chen and Yitan (Kevin) Li
+Yujun Chen (yc5508) and YiTan Li (yl9314)
 
 **Does dividing retrieval, calculation and verification among three agents improve numerical answers to questions about annual filings?** We compared five systems using the same pretrained Qwen model. On 26 held-out FinanceBench questions, the single agent and the three-role workflow each scored 0/26. The single agent submitted 15 wrong answers, while the three-role workflow refused all 26. A one-call retrieval baseline scored 4/26. These results apply to the model, question selection and tool budgets described below.
 

@@ -3,7 +3,7 @@
 [英文版](README.md) · [英文研究报告](FINAL_REPORT.pdf) · [含讲者备注的幻灯片](presentation/Financial_Filing_QA.pptx) · [幻灯片 PDF](presentation/Financial_Filing_QA.pdf)
 
 纽约大学 · CSCI-GA 3033-091《Introduction to LLM based Generative AI Systems》· 2026 年秋  
-团队成员：Yujun (Bruce) Chen、Yitan (Kevin) Li
+团队成员：Yujun Chen (yc5508)、YiTan Li (yl9314)
 
 **回答财报中的数值问题时，把找证据、计算、核验分给三个智能体，能提高准确率吗？** 我们用同一个预训练好的 Qwen 模型比较了五种系统。在 26 道留出题上，单智能体和三角色流程均为 0/26。单智能体交了 15 个错误答案，三角色流程拒答全部 26 题。只检索一次的基线答对了 4 题。这个结论限于本实验采用的模型、题目与调用预算。
 
