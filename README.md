@@ -50,6 +50,27 @@ The pinned FinanceBench release contains 150 public questions. Of the 112 linked
 
 All 130 attempts were recorded. All four numerically correct answers failed the automatic citation audit. There were zero API failures, input failures or missing predictions. Local provider charges were $0, excluding electricity and hardware. The 41 submitted answers from retrieval-based systems still await signed human judgments on year, line item and unit. An AI-assisted audit is recorded separately. [Scores](results/held-out-final/scores.json) · [Failure classifications](results/held-out-final/failure_classifications.csv) · [Human review fields](results/held-out-final/human_reviews.json)
 
+## Evaluation coverage and error attribution
+
+**Retrieval across all 10-K questions.** We ran B1's existing BM25 search over the entire assigned filing for each of the 112 questions (64 filings). The top four chunks included at least one annotated evidence page for **29/112** questions (25.9%) and all annotated pages for **21/112** (18.8%). On the 79 questions excluded from numeric scoring, the first measure was 19/79. On the original 33, the ordered chunk IDs and physical pages matched the saved B1 traces exactly. An answer can also be supported by a repeated disclosure on a different page. [Per-question page rankings](results/retrieval_scope.csv)
+
+**Which questions could be scored?** The original five-system comparison uses 26 held-out questions under fixed amount and percentage tolerances. Among the 79 excluded 10-K questions, 20 have a scalar target that an extended protocol could score: 15 ratios or turnover multiples, four day counts and one dollar amount embedded in prose. The other 59 include judgments, lists, explanations, multiple requested figures and one instructed zero for an undisclosed amount. The audit records the decision for each of the 150 released questions. [Selection audit](results/scope_audit.csv)
+
+**What accounts for the 126 unsuccessful attempts?** The retrospective rubric assigns one primary label per attempt: 8 retrieval, 36 calculation (including formulas and units), 7 citation, 29 outside the three categories and 46 undetermined. Retrieval labels require both an incomplete annotated operand path and an explicit statement of missing evidence. A failed citation audit alone cannot explain a wrong number. Each row includes the evidence, other possible signals and a path to its trace. No team member has signed the 41 semantic citation reviews. [Attributions](results/held-out-final/proposal_errors.csv) · [Report, appendices on pages 7–8](FINAL_REPORT.pdf)
+
+For example, Walmart's question asks for a margin change “in units of percents.” The runner requested `percent`, while the evaluator expected `percentage_points`. NoVerifier proposed percentage points and the runner rejected its plan before the calculator ran. The audit identifies this protocol conflict and preserves the original grade. [Walmart run](results/held-out-final/NoVerifier/financebench_id_04784.json)
+
+To reproduce these CSVs from the project root, use the project Python selected above. Only the original PDF restore needs network access on a fresh clone. The ranking step requires `pypdf` from `requirements.txt`. These audits make zero model calls.
+
+~~~powershell
+$audit = "results/audit-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+New-Item -ItemType Directory -Path $audit | Out-Null
+& $py scope_audit.py --out "$audit/scope.csv"
+& $py proposal_errors.py --run results/held-out-final --out "$audit/errors.csv"
+& $py prepare_data.py fetch
+& $py audit_retrieval_scope.py --out "$audit/pages.csv"
+~~~
+
 ## Run a fresh experiment on Windows
 
 **Prepare the environment and retrieval models.** The experiment ran with Python 3.11.9 on Windows x64 using an RTX 4090 Laptop GPU for generation. In the same PowerShell session, with `$py` selected above:
@@ -119,6 +140,6 @@ Copy-Item -LiteralPath results/held-out-final -Destination $copy -Recurse
 From the repository root, build a ZIP with the two READMEs, source code, indexes, saved experiments, report and slides. The builder records a SHA-256 hash for each file and verifies the archive before saving it.
 
 ```powershell
-& $py build_submission.py --output .\submission\filing-qa.zip
-& $py build_submission.py --verify .\submission\filing-qa.zip
+& $py build_submission.py --output .\submission\filing-qa-evaluation.zip
+& $py build_submission.py --verify .\submission\filing-qa-evaluation.zip
 ```

@@ -20,3 +20,5 @@ results/*
 !results/hybrid-dev/
 !results/phase1-final/
 !results/hybrid-dev-retrieval.json
+!results/scope_audit.csv
+!results/retrieval_scope.csv

@@ -25,11 +25,14 @@ FINAL_FILES = """
 FINAL_REPORT.pdf presentation/Financial_Filing_QA.pptx
 presentation/Financial_Filing_QA.pdf
 classify_failures.py results/held-out-final/failure_classifications.csv
+scope_audit.py audit_retrieval_scope.py proposal_errors.py
+results/scope_audit.csv results/retrieval_scope.csv results/held-out-final/proposal_errors.csv
 """.split()
 TESTS = """
 test_agent_evaluation test_analyze_errors test_comparison_runner test_evaluate test_filing_tools
 test_held_out_evaluation test_hybrid_search test_mcp_transport test_multi_evaluation test_multi_graph
 test_multi_roles test_run_agent test_run_baselines
+test_scope_audit test_retrieval_scope test_proposal_errors
 """.split()
 RUNS = ("phase1-final", "hybrid-dev", "held-out-final")
 RUN_ARTIFACTS = {

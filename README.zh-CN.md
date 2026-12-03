@@ -50,6 +50,27 @@ if (!(Test-Path $py)) { $py = py -3.11 -c "import sys; print(sys.executable)" }
 
 全部 130 次作答都有记录，API 失败、输入失败及缺失答卷均为 0。四个数值正确的答案均未通过自动引用检查。本地推理产生的供应商 API 费用为 0 美元，不含电费和设备成本。使用检索且实际交卷的 41 份答案仍待团队成员签署年份、科目与单位的人工判断；辅助审阅结果单独保存。[逐题评分](results/held-out-final/scores.json) · [逐题错误分类](results/held-out-final/failure_classifications.csv) · [人工复核字段](results/held-out-final/human_reviews.json)
 
+## 评测范围与错误归因
+
+**全部 10-K 题的检索表现。** 我们用 B1 原有的 BM25 方法，为 112 道题各自搜索完整的指定年报，共 64 份。前四个片段至少命中一张官方证据页的有 **29/112（25.9%）**，覆盖该题全部标注页的有 **21/112（18.8%）**。在未纳入数值评测的 79 题中，至少命中一页的有 19 题。原来 33 题的片段 ID、顺序和 PDF 页码全部与保存的 B1 记录一致。同一个数字也可能在年报其他页重复披露。[逐题检索结果](results/retrieval_scope.csv)
+
+**哪些问题能按数值评分？** 五套系统的原比较仍使用 26 道留出题和预先确定的金额、百分比容差。排除的 79 道 10-K 题中，有 20 道可以另定规则后评分：15 道比率或周转倍数、4 道天数，还有 1 道以完整句子给出金额。其余 59 道涉及判断、列表、解释、多个数值，或题目要求在金额未披露时填零。范围清单列出了全部 150 题的去向和理由。[逐题范围清单](results/scope_audit.csv)
+
+**126 次未答对，能追到哪一步？** 事后逐份核对，主要标签为检索 8 次、计算（含公式和单位）36 次、引用 7 次、三类以外 29 次、依据不足 46 次。判为检索相关需要同时看到两件事：实际输入缺少一组完整的标注操作数，而且拒答理由明确指出缺证。仅发现引用错误并不能解释数值为什么错。表中保留每份答卷的依据、其他同时出现的信号和原始记录路径。41 份引用语义复核仍待团队成员签署。[逐次归因](results/held-out-final/proposal_errors.csv) · [英文报告，第 7–8 页附录](FINAL_REPORT.pdf)
+
+例如，沃尔玛有一道题问营业利润率变化，题干指定用百分比，运行程序要求 `percent`，评分器却按百分点 `percentage_points` 评分。NoVerifier 选了百分点，程序在调用计算器之前就拒绝了这个方案。归因表单独记录了这处规则冲突，并保留原始得分。[沃尔玛这次作答的原始记录](results/held-out-final/NoVerifier/financebench_id_04784.json)
+
+在项目根目录使用上面选好的 Python 运行以下命令，可以重新生成三张表。首次恢复原始 PDF 需要联网；全文检索需要安装 `requirements.txt` 中的 `pypdf`。这三项核查都无需调用模型。
+
+~~~powershell
+$audit = "results/audit-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+New-Item -ItemType Directory -Path $audit | Out-Null
+& $py scope_audit.py --out "$audit/scope.csv"
+& $py proposal_errors.py --run results/held-out-final --out "$audit/errors.csv"
+& $py prepare_data.py fetch
+& $py audit_retrieval_scope.py --out "$audit/pages.csv"
+~~~
+
 ## 在 Windows 上发起全新运行
 
 **准备环境与检索模型。** 原实验使用 Windows x64、Python 3.11.9 和 RTX 4090 Laptop GPU。在上方已设置 `$py` 的 PowerShell 中，从项目根目录执行：
@@ -119,6 +140,6 @@ Copy-Item -LiteralPath results/held-out-final -Destination $copy -Recurse
 在项目根目录运行以下命令，即可把两份 README、源码、年报索引、已保存的实验、报告和幻灯片打成一个 ZIP。程序会记录每个文件的 SHA-256 校验值，并在保存前验证整个压缩包。
 
 ```powershell
-& $py build_submission.py --output .\submission\filing-qa.zip
-& $py build_submission.py --verify .\submission\filing-qa.zip
+& $py build_submission.py --output .\submission\filing-qa-evaluation.zip
+& $py build_submission.py --verify .\submission\filing-qa-evaluation.zip
 ```
