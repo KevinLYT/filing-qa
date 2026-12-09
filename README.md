@@ -1,11 +1,28 @@
 # Multi-Agent RAG for Numerically Grounded Financial Filing QA
 
-[Chinese README](README.zh-CN.md) · [Research report](FINAL_REPORT.pdf) · [Presentation with speaker notes](presentation/Financial_Filing_QA.pptx) · [Slide PDF](presentation/Financial_Filing_QA.pdf)
+[Chinese README](README.zh-CN.md) · [Research report](FINAL_REPORT.pdf) · [PowerPoint](presentation/Financial_Filing_QA.pptx) · [Slide PDF](presentation/Financial_Filing_QA.pdf)
 
 New York University · CSCI-GA 3033-091, Introduction to LLM based Generative AI Systems · Fall 2026  
 Yujun Chen (yc5508) and YiTan Li (yl9314)
 
 **Does dividing retrieval, calculation and verification among three agents improve numerical answers to questions about annual filings?** We compared five systems using the same pretrained Qwen model. On 26 held-out FinanceBench questions, the single agent and the three-role workflow each scored 0/26. The single agent submitted 15 wrong answers, while the three-role workflow refused all 26. A one-call retrieval baseline scored 4/26. These results apply to the model, question selection and tool budgets described below.
+
+## Run the three development examples
+
+On Windows x64, install 64-bit Python 3.11 and open PowerShell in the repository root. The setup installs the locked Python dependencies and prepares the indexes used by these examples. The first setup and model launch need internet access. The local Qwen GGUF alone is about 2.1 GB.
+
+~~~powershell
+.\01-Prepare.cmd
+.\02-Start-Model.cmd
+~~~
+
+Keep the model window open. In a second PowerShell in the same folder, run:
+
+~~~powershell
+.\03-Live-Demo.cmd
+~~~
+
+Choose **1** for Amazon net income (B1), **2** for Lockheed Martin working capital (B1 and the three-role workflow), or **3** for Nike current assets (B2). Each selection calls the local model and scores the new predictions. The terminal prints the output directory. The archived development and held-out results remain available below. The launchers can also be opened directly in Explorer.
 
 ## Replay a saved experiment
 

@@ -13,6 +13,16 @@ submission/
 data/filings/
 data/hybrid_index/
 *.lock
+~$*
+# Private presenter materials are distributed separately.
+presentation/private/
+presentation/Presentation-Guide.pdf
+presentation/Lockheed-2021-Balance-Sheet-p68.pdf
+presentation/*-Backup.mp4
+START-HERE.pdf
+Filing-Pages.pdf
+Classroom-Backup.mp4
+Bruce-Classroom-Kit.zip
 
 # Track the three evidence sets used in the report and the two README examples.
 results/*

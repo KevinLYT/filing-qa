@@ -15,6 +15,8 @@ requirements.txt start_qwen.ps1 analyze_errors.py b0.py b1.py check_dev_retrieva
 comparison_report.py evaluate.py filing_mcp.py filing_numbers.py filing_tools.py hybrid_search.py
 multi_graph.py multi_roles.py plot_results.py prepare_data.py replay.py retrieve_b1.py run_agent.py
 run_baselines.py run_comparison.py score_b0.py setup_retrieval.py
+01-Prepare.cmd 02-Start-Model.cmd 03-Live-Demo.cmd Setup-Demo.ps1 Demo.ps1
+demo_setup.py classroom_demo.py presentation/Run-Demo.ps1
 data/questions.jsonl data/splits.json data/raw/source_tree.json
 data/raw/financebench_open_source.jsonl data/raw/financebench_document_information.jsonl
 data/evaluation/dev_operands.json data/evaluation/financebench_id_03031.json
