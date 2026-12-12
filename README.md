@@ -1,11 +1,34 @@
 # Multi-Agent RAG for Numerically Grounded Financial Filing QA
 
-[Chinese README](README.zh-CN.md) · [Research report](FINAL_REPORT.pdf) · [PowerPoint](presentation/Financial_Filing_QA.pptx) · [Slide PDF](presentation/Financial_Filing_QA.pdf)
+[Chinese README](README.zh-CN.md) · [Research report](FINAL_REPORT.pdf) · [Offline demo](https://github.com/KevinLYT/filing-qa/raw/refs/heads/main/presentation/Filing-QA-Explorer.html) · [PowerPoint](presentation/Financial_Filing_QA.pptx) · [Slide PDF](presentation/Financial_Filing_QA.pptx.pdf)
 
 New York University · CSCI-GA 3033-091, Introduction to LLM based Generative AI Systems · Fall 2026  
 Yujun Chen (yc5508) and YiTan Li (yl9314)
 
 **Does dividing retrieval, calculation and verification among three agents improve numerical answers to questions about annual filings?** We compared five systems using the same pretrained Qwen model. On 26 held-out FinanceBench questions, the single agent and the three-role workflow each scored 0/26. The single agent submitted 15 wrong answers, while the three-role workflow refused all 26. A one-call retrieval baseline scored 4/26. These results apply to the model, question selection and tool budgets described below.
+
+## Explore the offline demo
+
+[Download the interactive demo](https://github.com/KevinLYT/filing-qa/raw/refs/heads/main/presentation/Filing-QA-Explorer.html) and double-click `Filing-QA-Explorer.html` to open it in Chrome or Edge. If the browser shows the HTML source, save it with Ctrl+S (Cmd+S on Mac) using the .html extension. Alternatively, open the [GitHub file page](presentation/Filing-QA-Explorer.html) and click **Download raw file**. The single HTML file includes the filing excerpts, saved model responses, tool traces and grades. It works offline without Python, model weights or an API key. Each case replays a saved run.
+
+If you already have the repository on `main`, run these commands from the project root in PowerShell.
+
+~~~powershell
+git pull --ff-only
+Start-Process .\presentation\Filing-QA-Explorer.html
+~~~
+
+For a recording, press **F11** on Windows and follow the tabs from left to right. The first three examples come from the development set. Netflix is a held-out example.
+
+| Tab | Click in order | What to check |
+| --- | --- | --- |
+| Amazon | Compare saved answers → Open cited page 39 → Check answer and citation | Compare B0 with B1. The 2019 net income row supports B1’s $11,588 million answer. |
+| Lockheed Martin | Open top result → Compare with prediction → Inspect both citations | Page 68 gives 19,815 − 13,997 = 5,818. The model’s 5,838 passes the 1% tolerance, but both passage IDs fail. |
+| Nike | Open first result → Inspect tool calls → See final answer | The single agent finds the total on page 54, then makes five extra calculator calls. |
+| Netflix | Retriever → Check unit conversion → Inspect calculator plan → Check cited figures → Follow the retry → Compare without verification | Check the thousands-to-millions conversion on page 45. Compare the refusal with the incorrect answer submitted without verification. |
+| Held-out results | Compare agents → Check B1 citations | Compare all five systems on 26 questions. B1 got four numbers right, and all four failed the citation check. |
+
+Use the company tabs to revisit any example. The next section explains how to run fresh predictions.
 
 ## Run the three development examples
 

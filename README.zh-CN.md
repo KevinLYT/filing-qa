@@ -1,11 +1,34 @@
 # 面向财报数值问答的多智能体检索增强生成
 
-[英文版](README.md) · [英文研究报告](FINAL_REPORT.pdf) · [PowerPoint](presentation/Financial_Filing_QA.pptx) · [幻灯片 PDF](presentation/Financial_Filing_QA.pdf)
+[英文版](README.md) · [英文研究报告](FINAL_REPORT.pdf) · [离线演示](https://github.com/KevinLYT/filing-qa/raw/refs/heads/main/presentation/Filing-QA-Explorer.html) · [PowerPoint](presentation/Financial_Filing_QA.pptx) · [幻灯片 PDF](presentation/Financial_Filing_QA.pptx.pdf)
 
 纽约大学 · CSCI-GA 3033-091《Introduction to LLM based Generative AI Systems》· 2026 年秋  
 团队成员：Yujun Chen (yc5508)、YiTan Li (yl9314)
 
 **回答财报中的数值问题时，把找证据、计算、核验分给三个智能体，能提高准确率吗？** 我们用同一个预训练好的 Qwen 模型比较了五种系统。在 26 道留出题上，单智能体和三角色流程均为 0/26。单智能体交了 15 个错误答案，三角色流程拒答全部 26 题。只检索一次的基线答对了 4 题。这个结论限于本实验采用的模型、题目与调用预算。
+
+## 离线交互演示
+
+[下载离线演示](https://github.com/KevinLYT/filing-qa/raw/refs/heads/main/presentation/Filing-QA-Explorer.html)，双击 `Filing-QA-Explorer.html`，用 Chrome 或 Edge 打开。如果浏览器显示源码，按 Ctrl+S（Mac 上按 Cmd+S）保存为 .html 文件。也可以打开 [GitHub 文件页](presentation/Filing-QA-Explorer.html)，点击右上角的 **Download raw file**。这一个 HTML 文件已经包含财报原页节选、模型回答、工具调用记录和评分。演示重放已保存的实验，断网也能操作，无需安装 Python、下载模型或配置 API 密钥。
+
+如果本地已经有仓库并且位于 `main` 分支，在项目根目录的 PowerShell 中运行以下两行。
+
+~~~powershell
+git pull --ff-only
+Start-Process .\presentation\Filing-QA-Explorer.html
+~~~
+
+录屏时可在 Windows 按 **F11** 全屏，按顶部标签从左到右操作。前三题来自开发集，Netflix 来自留出测试集。
+
+| 标签 | 依次点击 | 核对重点 |
+| --- | --- | --- |
+| Amazon | Compare saved answers → Open cited page 39 → Check answer and citation | 对比 B0 和 B1。第 39 页 2019 年净利润一行支持 B1 的答案，表中数值为 11,588，单位为百万美元。 |
+| Lockheed Martin | Open top result → Compare with prediction → Inspect both citations | 第 68 页的两行相减得到 19,815 − 13,997 = 5,818。模型给出的 5,838 在 1% 容差内，两个引用 ID 均无效。 |
+| Nike | Open first result → Inspect tool calls → See final answer | 单智能体第一次检索就在第 54 页找到了合计数，随后又调用了五次计算器。 |
+| Netflix | Retriever → Check unit conversion → Inspect calculator plan → Check cited figures → Follow the retry → Compare without verification | 核对第 45 页从千美元到百万美元的换算，再比较验证失败后拒答与移除验证器后答错的结果。 |
+| Held-out results | Compare agents → Check B1 citations | 对比五套系统在 26 道留出题上的表现。B1 数值正确的四题全部未通过引用检查。 |
+
+点击公司标签可随时回看该案例。需要重新调用本地模型时，按下一节的步骤操作。
 
 ## 在 Windows 上运行三个开发集示例
 
